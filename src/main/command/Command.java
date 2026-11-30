@@ -1,12 +1,12 @@
 package command;
 
-import game.Player;
+import game.Game;
 
 public abstract class Command {
-    protected final Player player;
+    protected final Game game;
 
-    public Command(Player player) {
-        this.player = player;
+    public Command(Game game) {
+        this.game = game;
     }
 
     public abstract String getSyntax();

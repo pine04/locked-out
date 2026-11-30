@@ -1,10 +1,10 @@
 package command;
 
-import game.Player;
+import game.Game;
 
 public class LookCommand extends Command {
-    public LookCommand(Player player) {
-        super(player);
+    public LookCommand(Game game) {
+        super(game);
     }
 
     @Override
@@ -30,6 +30,6 @@ public class LookCommand extends Command {
 
     @Override
     public String execute() {
-        return player.look();
+        return game.getCurrentLevel().getPlayer().look();
     }
 }

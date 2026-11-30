@@ -23,13 +23,23 @@ public class Location {
 
     public Optional<Fixture> getFixture(String identifier) {
         return fixtures.stream()
-                .filter(fixture -> fixture.getIdentifier().equals(identifier))
+                .filter(fixture -> fixture.getIdentifier().equalsIgnoreCase(identifier))
                 .findFirst();
+    }
+
+    public Location addCharacter(Character character) {
+        characters.add(character);
+        return this;
+    }
+
+    public Location addFixture(Fixture fixture) {
+        fixtures.add(fixture);
+        return this;
     }
 
     public Optional<Character> getCharacter(String identifier) {
         return characters.stream()
-                .filter(character -> character.getIdentifier().equals(identifier))
+                .filter(character -> character.getIdentifier().equalsIgnoreCase(identifier))
                 .findFirst();
     }
 
@@ -52,8 +62,11 @@ public class Location {
         if (exitOpt.isEmpty()) {
             return UnlockExitStatus.NONEXISTENT_DESTINATION;
         }
-
-        return exitOpt.get().unlock(key);
+        UnlockExitStatus status = exitOpt.get().unlock(key);
+        if (status == UnlockExitStatus.SUCCESS) {
+            exitOpt.get().getLocationIfUnlocked().ifPresent(location -> location.unlockExit(identifier, key));
+        }
+        return status;
     }
 
     public String getIdentifier() {
@@ -70,8 +83,9 @@ public class Location {
         destination.exits.add(new Exit(origin, acceptedKey));
     }
 
-    public void addItem(Item item) {
+    public Location addItem(Item item) {
         this.items.add(item);
+        return this;
     }
 
     public Optional<Item> getItem(String identifier) {

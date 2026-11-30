@@ -1,55 +1,81 @@
 package game;
 
-import command.CommandParseResult;
+import command.*;
 
 import java.util.Scanner;
-import command.HelpCommand;
-import command.LookCommand;
-import command.PickUpCommand;
-import command.DropCommand;
-import command.InventoryCommand;
-import command.TalkCommand;
+import java.util.function.Supplier;
 
 public class Game {
-    private Player player;
     private CommandParser commandParser;
-    private boolean hasWon;
+    private Scanner scanner;
+    private Level currentLevel;
+    private LevelRegistry levelRegistry;
+    private boolean isRunning;
 
     public void setUp() {
+        scanner = new Scanner(System.in);
+        isRunning = true;
+
+        initializeCommandParser();
+        initializeLevelList();
+    }
+
+    private void initializeCommandParser() {
         commandParser = new CommandParser();
+        commandParser.registerCommand(new HelpCommand(this, commandParser));
+        commandParser.registerCommand(new LookCommand(this));
+        commandParser.registerCommand(new PickUpCommand(this));
+        commandParser.registerCommand(new InventoryCommand(this));
+        commandParser.registerCommand(new DropCommand(this));
+        commandParser.registerCommand(new TalkCommand(this));
+        commandParser.registerCommand(new GiveCommand(this));
+        commandParser.registerCommand(new UseCommand(this));
+        commandParser.registerCommand(new MoveCommand(this));
+        commandParser.registerCommand(new UnlockCommand(this));
+        commandParser.registerCommand(new QuitCommand(this));
+    }
 
-        Location startRoom = new Location(
-                "hallway",
-                "You are standing in a dimly lit hallway.");
-        startRoom.addItem(new Item(
-                "ring",
-                "A shiny gold ring.")
-        );
-        startRoom.addItem(new Item(
-                "torch",
-                "A burning torch.")
-        );
+    private void initializeLevelList() {
+        levelRegistry = new LevelRegistry();
 
-        Inventory playerInventory = new Inventory(15);
-        player = new Player(startRoom, playerInventory);
-
-        commandParser.registerCommand(new HelpCommand(player, commandParser));
-        commandParser.registerCommand(new LookCommand(player));
-        commandParser.registerCommand(new PickUpCommand(player));
-        commandParser.registerCommand(new InventoryCommand(player));
-        commandParser.registerCommand(new DropCommand(player));
-        commandParser.registerCommand(new TalkCommand(player));
-
-        System.out.println("Welcome to Locked Out! Type 'help' to start.");
+        levelRegistry.registerLevel("default", DefaultLevel::new, "Play Locked Out at the normal difficulty.");
     }
 
     public void play() {
-        Scanner scanner = new Scanner(System.in);
-        String input;
+        while (isRunning) {
+            selectLevel();
 
-        while (!hasWon) {
-            System.out.print("> ");
-            input = scanner.nextLine();
+            if (isRunning) {
+                beginLevel();
+            }
+        }
+    }
+
+    private void selectLevel() {
+        System.out.println("Welcome to Locked Out! Please select a level to start. Enter 'quit' to exit the game.");
+        System.out.println(levelRegistry.levelList());
+
+        while (true) {
+            String input = getInput().strip().toLowerCase();
+            Supplier<Level> levelSupplier = levelRegistry.getLevelSupplier(input);
+            if (levelSupplier != null) {
+                currentLevel = levelSupplier.get();
+                currentLevel.initializeLevel();
+                break;
+            } else if (input.equals("quit")) {
+                stop();
+                break;
+            } else {
+                System.out.println("Please select a valid level.");
+            }
+        }
+    }
+
+    private void beginLevel() {
+        currentLevel.start();
+
+        while (!currentLevel.hasWon && isRunning) {
+            String input = getInput();
             CommandParseResult parseResult = commandParser.parse(input);
             switch (parseResult.status()) {
                 case SUCCESS -> parseResult.command().ifPresent(command -> System.out.println(command.execute()));
@@ -59,8 +85,16 @@ public class Game {
         }
     }
 
-    public void win() {
-        hasWon = true;
-        System.out.println("--CONGRATULATIONS YOU WIN--");
+    private String getInput() {
+        System.out.print("\n> ");
+        return scanner.nextLine();
+    }
+
+    public Level getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public void stop() {
+        isRunning = false;
     }
 }

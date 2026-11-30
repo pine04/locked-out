@@ -1,6 +1,6 @@
 package command;
 
-import game.Player;
+import game.Game;
 
 import java.util.regex.Matcher;
 
@@ -8,8 +8,8 @@ public class UnlockCommand extends Command {
     private String locationIdentifier;
     private String keyItemIdentifier;
 
-    public UnlockCommand(Player player) {
-        super(player);
+    public UnlockCommand(Game game) {
+        super(game);
     }
 
     @Override
@@ -39,6 +39,6 @@ public class UnlockCommand extends Command {
 
     @Override
     public String execute() {
-        return player.unlockExitTo(locationIdentifier, keyItemIdentifier);
+        return game.getCurrentLevel().getPlayer().unlockExitTo(locationIdentifier, keyItemIdentifier);
     }
 }

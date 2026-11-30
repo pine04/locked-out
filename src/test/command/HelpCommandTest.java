@@ -1,7 +1,7 @@
 package command;
 
 import game.CommandParser;
-import game.Player;
+import game.Game;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -18,14 +18,14 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public class HelpCommandTest {
     @Mock
-    private Player player;
+    private Game game;
     @Mock
     private CommandParser commandParser;
     private HelpCommand command;
 
     @Before
     public void setUp() throws Exception {
-        command = new HelpCommand(player, commandParser);
+        command = new HelpCommand(game, commandParser);
 
         Command command1 = Mockito.mock(Command.class);
         when(command1.getSyntax()).thenReturn("give <items> -> <character>");

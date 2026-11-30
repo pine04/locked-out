@@ -5,11 +5,12 @@ import java.util.List;
 public class Fixture {
     private final String identifier;
     private final String name;
-    private ExchangeTable exchangeTable;
+    private final ExchangeTable exchangeTable;
 
-    public Fixture(String identifier, String name) {
+    public Fixture(String identifier, String name, ExchangeTable exchangeTable) {
         this.identifier = identifier;
         this.name = name;
+        this.exchangeTable = exchangeTable;
     }
 
     public ExchangeResult interact(List<Item> items) {

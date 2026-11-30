@@ -1,10 +1,10 @@
 package command;
 
-import game.Player;
+import game.Game;
 
 public class InventoryCommand extends Command {
-    public InventoryCommand(Player player) {
-        super(player);
+    public InventoryCommand(Game game) {
+        super(game);
     }
 
     @Override
@@ -30,6 +30,6 @@ public class InventoryCommand extends Command {
 
     @Override
     public String execute() {
-        return player.showInventory();
+        return game.getCurrentLevel().getPlayer().showInventory();
     }
 }

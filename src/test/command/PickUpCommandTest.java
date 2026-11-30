@@ -1,5 +1,7 @@
 package command;
 
+import game.Game;
+import game.Level;
 import game.Player;
 import org.junit.Before;
 import org.junit.Test;
@@ -7,20 +9,25 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import java.util.List;
-
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
 public class PickUpCommandTest {
     @Mock
     private Player player;
+    @Mock
+    private Level level;
+    @Mock
+    private Game game;
     private PickUpCommand command;
 
     @Before
     public void setUp() throws Exception {
-        command = new PickUpCommand(player);
+        command = new PickUpCommand(game);
+        when(game.getCurrentLevel()).thenReturn(level);
+        when(level.getPlayer()).thenReturn(player);
     }
 
     @Test

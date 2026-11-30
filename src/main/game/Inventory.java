@@ -23,11 +23,12 @@ public class Inventory {
     }
 
     public Optional<Item> get(String identifier) {
-        return items.stream().filter(item -> item.identifier().equals(identifier)).findFirst();
+        return items.stream().filter(item -> item.identifier().equalsIgnoreCase(identifier)).findFirst();
     }
 
     public List<Item> getMany(List<String> identifiers) {
-        return List.of();
+        // todo: fix when refactor identifier system!
+        return identifiers.stream().map(this::get).filter(Optional::isPresent).map(Optional::get).toList();
     }
 
     public boolean add(Item item) {

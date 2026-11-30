@@ -30,7 +30,7 @@ public class ExchangeTableEntry {
         List<Item> consumedItems = new ArrayList<>();
         List<Item> returnedItems = new ArrayList<>();
         for (String requiredItemId : inputItems.keySet()) {
-            Optional<Item> item = items.stream().filter(i -> i.identifier().equals(requiredItemId)).findFirst();
+            Optional<Item> item = items.stream().filter(i -> i.identifier().equalsIgnoreCase(requiredItemId)).findFirst();
             if (item.isEmpty()) {
                 return ExchangeResult.empty();
             }
@@ -63,7 +63,7 @@ public class ExchangeTableEntry {
     }
 
     public boolean requires(String itemIdentifier) {
-        return inputItems.containsKey(itemIdentifier);
+        return inputItems.keySet().stream().anyMatch(itemIdentifier::equalsIgnoreCase);
     }
 
     public static class Builder {

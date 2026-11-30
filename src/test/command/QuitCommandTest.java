@@ -14,14 +14,12 @@ import static org.mockito.Mockito.verify;
 @RunWith(MockitoJUnitRunner.class)
 public class QuitCommandTest {
     @Mock
-    private Player player;
-    @Mock
     private Game game;
     private QuitCommand command;
 
     @Before
     public void setUp() throws Exception {
-        command = new QuitCommand(player, game);
+        command = new QuitCommand(game);
     }
 
     @Test

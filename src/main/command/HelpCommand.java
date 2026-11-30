@@ -1,15 +1,15 @@
 package command;
 
 import game.CommandParser;
-import game.Player;
+import game.Game;
 
 import java.util.stream.Collectors;
 
 public class HelpCommand extends Command {
     private final CommandParser commandParser;
 
-    public HelpCommand(Player player, CommandParser commandParser) {
-        super(player);
+    public HelpCommand(Game game, CommandParser commandParser) {
+        super(game);
         this.commandParser = commandParser;
     }
 

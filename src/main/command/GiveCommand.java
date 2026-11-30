@@ -1,6 +1,6 @@
 package command;
 
-import game.Player;
+import game.Game;
 
 import java.util.List;
 import java.util.regex.Matcher;
@@ -11,8 +11,8 @@ public class GiveCommand extends Command {
     private List<String> itemIdentifiers;
     private String characterIdentifier;
 
-    public GiveCommand(Player player) {
-        super(player);
+    public GiveCommand(Game game) {
+        super(game);
     }
 
     @Override
@@ -47,6 +47,6 @@ public class GiveCommand extends Command {
 
     @Override
     public String execute() {
-        return player.give(characterIdentifier, itemIdentifiers);
+        return game.getCurrentLevel().getPlayer().give(characterIdentifier, itemIdentifiers);
     }
 }

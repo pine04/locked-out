@@ -1,14 +1,14 @@
 package command;
 
-import game.Player;
+import game.Game;
 
 import java.util.regex.Matcher;
 
 public class PickUpCommand extends Command {
     private String itemIdentifier;
 
-    public PickUpCommand(Player player) {
-        super(player);
+    public PickUpCommand(Game game) {
+        super(game);
     }
 
     @Override
@@ -37,6 +37,6 @@ public class PickUpCommand extends Command {
 
     @Override
     public String execute() {
-        return player.pickUp(itemIdentifier);
+        return game.getCurrentLevel().getPlayer().pickUp(itemIdentifier);
     }
 }

@@ -1,14 +1,14 @@
 package command;
 
-import game.Player;
+import game.Game;
 
 import java.util.regex.Matcher;
 
 public class MoveCommand extends Command {
     private String locationIdentifier;
 
-    public MoveCommand(Player player) {
-        super(player);
+    public MoveCommand(Game game) {
+        super(game);
     }
 
     @Override
@@ -37,6 +37,6 @@ public class MoveCommand extends Command {
 
     @Override
     public String execute() {
-        return player.moveTo(locationIdentifier);
+        return game.getCurrentLevel().getPlayer().moveTo(locationIdentifier);
     }
 }

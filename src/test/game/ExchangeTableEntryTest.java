@@ -57,6 +57,13 @@ public class ExchangeTableEntryTest {
     }
 
     @Test
+    public void givenItemIdWithDifferentCapitalization_whenCallRequires_shouldReturnTrue() {
+        ExchangeTableEntry entry = new ExchangeTableEntry.Builder().addItem("pizza", ItemConsumption.CONSUMED).build();
+
+        assertTrue(entry.requires("PiZZa"));
+    }
+
+    @Test
     public void givenEntryNotAcceptingExchanges_whenCallTryExchange_shouldReturnEmptyResult() {
         ExchangeTableEntry entry = new ExchangeTableEntry.Builder().addItem("pizza", ItemConsumption.CONSUMED)
                 .reward(reward)

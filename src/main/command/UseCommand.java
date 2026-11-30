@@ -1,6 +1,6 @@
 package command;
 
-import game.Player;
+import game.Game;
 
 import java.util.List;
 import java.util.regex.Matcher;
@@ -11,8 +11,8 @@ public class UseCommand extends Command {
     private List<String> itemIdentifiers;
     private String fixtureIdentifier;
 
-    public UseCommand(Player player) {
-        super(player);
+    public UseCommand(Game game) {
+        super(game);
     }
 
     @Override
@@ -47,6 +47,6 @@ public class UseCommand extends Command {
 
     @Override
     public String execute() {
-        return player.useOn(fixtureIdentifier, itemIdentifiers);
+        return game.getCurrentLevel().getPlayer().useOn(fixtureIdentifier, itemIdentifiers);
     }
 }

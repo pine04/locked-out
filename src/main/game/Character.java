@@ -14,6 +14,13 @@ public class Character {
         this.dialogue = dialogue;
     }
 
+    public Character(String identifier, String name, String dialogue, ExchangeTable exchangeTable) {
+        this.identifier = identifier;
+        this.name = name;
+        this.dialogue = dialogue;
+        this.exchangeTable = exchangeTable;
+    }
+
     public String talk() {
         return dialogue;
     }

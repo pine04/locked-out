@@ -20,13 +20,13 @@ public class Exit {
     }
 
     public boolean leadsTo(String destinationIdentifier) {
-        return destination.getIdentifier().equals(destinationIdentifier);
+        return destination.getIdentifier().equalsIgnoreCase(destinationIdentifier);
     }
 
     public UnlockExitStatus unlock(Item key) {
         if (isUnlocked) {
             return UnlockExitStatus.ALREADY_UNLOCKED;
-        } else if (acceptedKey.equals(key.identifier())) {
+        } else if (acceptedKey.equalsIgnoreCase(key.identifier())) {
             isUnlocked = true;
             return UnlockExitStatus.SUCCESS;
         } else {

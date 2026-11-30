@@ -1,14 +1,10 @@
 package command;
 
 import game.Game;
-import game.Player;
 
 public class QuitCommand extends Command {
-    private final Game game;
-
-    public QuitCommand(Player player, Game game) {
-        super(player);
-        this.game = game;
+    public QuitCommand(Game game) {
+        super(game);
     }
 
     @Override

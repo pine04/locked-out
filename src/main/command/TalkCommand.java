@@ -1,14 +1,14 @@
 package command;
 
-import game.Player;
+import game.Game;
 
 import java.util.regex.Matcher;
 
 public class TalkCommand extends Command {
     private String characterIdentifier;
 
-    public TalkCommand(Player player) {
-        super(player);
+    public TalkCommand(Game game) {
+        super(game);
     }
 
     @Override
@@ -37,6 +37,6 @@ public class TalkCommand extends Command {
 
     @Override
     public String execute() {
-        return player.talkTo(characterIdentifier);
+        return game.getCurrentLevel().getPlayer().talkTo(characterIdentifier);
     }
 }

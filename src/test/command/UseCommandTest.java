@@ -1,5 +1,7 @@
 package command;
 
+import game.Game;
+import game.Level;
 import game.Player;
 import org.junit.Before;
 import org.junit.Test;
@@ -11,16 +13,23 @@ import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
 public class UseCommandTest {
     @Mock
     private Player player;
+    @Mock
+    private Level level;
+    @Mock
+    private Game game;
     private UseCommand command;
 
     @Before
     public void setUp() throws Exception {
-        command = new UseCommand(player);
+        command = new UseCommand(game);
+        when(game.getCurrentLevel()).thenReturn(level);
+        when(level.getPlayer()).thenReturn(player);
     }
 
     @Test

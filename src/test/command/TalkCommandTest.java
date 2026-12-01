@@ -1,0 +1,53 @@
+package command;
+
+import game.Game;
+import game.Level;
+import game.Player;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.Mock;
+import org.mockito.junit.MockitoJUnitRunner;
+
+import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@RunWith(MockitoJUnitRunner.class)
+public class TalkCommandTest {
+    @Mock
+    private Player player;
+    @Mock
+    private Level level;
+    @Mock
+    private Game game;
+    private TalkCommand command;
+
+    @Before
+    public void setUp() throws Exception {
+        command = new TalkCommand(game);
+        when(game.getCurrentLevel()).thenReturn(level);
+        when(level.getPlayer()).thenReturn(player);
+    }
+
+    @Test
+    public void givenCorrectCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
+        CommandParseStatus status = command.tryParse("talk to alex");
+        command.execute();
+
+        assertEquals(CommandParseStatus.SUCCESS, status);
+        verify(player).talkTo("alex");
+    }
+
+    @Test
+    public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
+        CommandParseStatus status = command.tryParse("talk to");
+        assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
+    }
+
+    @Test
+    public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
+        CommandParseStatus status = command.tryParse("speak to alex");
+        assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
+    }
+}

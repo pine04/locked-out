@@ -4,6 +4,11 @@ import game.Game;
 
 import java.util.regex.Matcher;
 
+/**
+ * A class representing the move operation, which lets the player move from one location to another.
+ *
+ * @author Quang Tung Ta
+ */
 public class MoveCommand extends Command {
     private String locationIdentifier;
 
@@ -21,6 +26,11 @@ public class MoveCommand extends Command {
         return CommandConstants.MOVE_COMMAND_DESCRIPTION;
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * This operation saves the location identifier argument provided by the user into the command's internal state.
+     */
     @Override
     protected CommandParseStatus parse(String userInput) {
         Matcher matcher = CommandConstants.MOVE_COMMAND_PATTERN.matcher(userInput);

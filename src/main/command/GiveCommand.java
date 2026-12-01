@@ -7,6 +7,11 @@ import java.util.regex.Matcher;
 
 import static utils.StringUtils.splitAndDedupe;
 
+/**
+ * A class representing the give operation, which lets the player give one or more items to a character.
+ *
+ * @author Quang Tung Ta
+ */
 public class GiveCommand extends Command {
     private List<String> itemIdentifiers;
     private String characterIdentifier;
@@ -25,6 +30,12 @@ public class GiveCommand extends Command {
         return CommandConstants.GIVE_COMMAND_DESCRIPTION;
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * This operation saves the item identifiers and character identifier arguments provided by the user into the
+     * command's internal state.
+     */
     @Override
     protected CommandParseStatus parse(String userInput) {
         Matcher matcher = CommandConstants.GIVE_COMMAND_PATTERN.matcher(userInput);

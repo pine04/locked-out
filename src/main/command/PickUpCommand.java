@@ -4,6 +4,12 @@ import game.Game;
 
 import java.util.regex.Matcher;
 
+/**
+ * A class representing the pickup operation, which lets the player pick up an item at their location and add it into
+ * their inventory.
+ *
+ * @author Quang Tung Ta
+ */
 public class PickUpCommand extends Command {
     private String itemIdentifier;
 
@@ -21,6 +27,11 @@ public class PickUpCommand extends Command {
         return CommandConstants.PICK_UP_COMMAND_DESCRIPTION;
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * This operation saves the item identifier argument provided by the user into the command's internal state.
+     */
     @Override
     protected CommandParseStatus parse(String userInput) {
         Matcher matcher = CommandConstants.PICK_UP_COMMAND_PATTERN.matcher(userInput);

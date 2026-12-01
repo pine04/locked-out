@@ -2,6 +2,11 @@ package command;
 
 import game.Game;
 
+/**
+ * A class representing the inventory operation, which lets the player see what is in their inventory.
+ *
+ * @author Quang Tung Ta
+ */
 public class InventoryCommand extends Command {
     public InventoryCommand(Game game) {
         super(game);

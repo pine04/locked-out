@@ -74,7 +74,7 @@ public class Game {
     private void beginLevel() {
         currentLevel.start();
 
-        while (!currentLevel.hasWon && isRunning) {
+        while (!currentLevel.hasWon() && isRunning) {
             String input = getInput();
             CommandParseResult parseResult = commandParser.parse(input);
             switch (parseResult.status()) {

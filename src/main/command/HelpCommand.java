@@ -5,6 +5,11 @@ import game.Game;
 
 import java.util.stream.Collectors;
 
+/**
+ * A class representing the help operation, which describes a list of commands that can be issued by the player.
+ *
+ * @author Quang Tung Ta
+ */
 public class HelpCommand extends Command {
     private final CommandParser commandParser;
 

@@ -2,6 +2,11 @@ package command;
 
 import game.Game;
 
+/**
+ * A class representing the look operation, which lets the player see what is around them.
+ *
+ * @author Quang Tung Ta
+ */
 public class LookCommand extends Command {
     public LookCommand(Game game) {
         super(game);

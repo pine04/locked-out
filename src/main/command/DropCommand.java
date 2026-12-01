@@ -4,6 +4,11 @@ import game.Game;
 
 import java.util.regex.Matcher;
 
+/**
+ * A class representing the drop operation, which lets the player drop an item from their inventory.
+ *
+ * @author Quang Tung Ta
+ */
 public class DropCommand extends Command {
     private String itemIdentifier;
 
@@ -21,6 +26,11 @@ public class DropCommand extends Command {
         return CommandConstants.DROP_COMMAND_DESCRIPTION;
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * This operation saves the item identifier argument provided by the user into the command's internal state.
+     */
     @Override
     protected CommandParseStatus parse(String userInput) {
         Matcher matcher = CommandConstants.DROP_COMMAND_PATTERN.matcher(userInput);

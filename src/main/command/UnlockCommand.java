@@ -4,6 +4,11 @@ import game.Game;
 
 import java.util.regex.Matcher;
 
+/**
+ * A class representing the unlock operation, which lets the player unlock the exit to a location with a key.
+ *
+ * @author Quang Tung Ta
+ */
 public class UnlockCommand extends Command {
     private String locationIdentifier;
     private String keyItemIdentifier;
@@ -22,6 +27,12 @@ public class UnlockCommand extends Command {
         return CommandConstants.UNLOCK_COMMAND_DESCRIPTION;
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * This operation saves the location identifier and key identifier arguments provided by the user into the command's
+     * internal state.
+     */
     @Override
     protected CommandParseStatus parse(String userInput) {
         Matcher matcher = CommandConstants.UNLOCK_COMMAND_PATTERN.matcher(userInput);

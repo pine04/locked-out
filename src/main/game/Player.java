@@ -6,15 +6,38 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * A class representing the player, which has an inventory and a location. A new player object should be created
+ * each time a level is started.
+ *
+ * @author Quang Tung Ta, Abdullah Sajid
+ */
 public class Player {
+    /**
+     * The player's inventory.
+     */
     private final Inventory inventory;
+    /**
+     * The player's location.
+     */
     private Location location;
 
+    /**
+     * Constructs a new player object with the given starting location and inventory.
+     *
+     * @param startLocation The starting location.
+     * @param inventory     The player's inventory.
+     */
     public Player(Location startLocation, Inventory inventory) {
         this.inventory = inventory;
         location = startLocation;
     }
 
+    /**
+     * Returns a string description of the player's current location.
+     *
+     * @return The description of the player's location as a string.
+     */
     public String look() {
         if (location == null) {
             return "You are nowhere.";
@@ -22,6 +45,12 @@ public class Player {
         return location.describe();
     }
 
+    /**
+     * Picks up an item at the player's location, adding it to the player's inventory.
+     *
+     * @param identifier The identifier of the item to pick up.
+     * @return A string describing the outcome of the pickup operation.
+     */
     public String pickUp(String identifier) {
         Optional<Item> itemOpt = location.getItem(identifier);
         if (itemOpt.isEmpty()) {
@@ -36,6 +65,12 @@ public class Player {
         }
     }
 
+    /**
+     * Drops an item to the player's location, removing it from the player's inventory and adding it to the location.
+     *
+     * @param identifier The identifier of the item to drop.
+     * @return A string describing the outcome of the drop operation.
+     */
     public String drop(String identifier) {
         Optional<Item> itemOpt = inventory.get(identifier);
         if (itemOpt.isEmpty()) {
@@ -47,10 +82,21 @@ public class Player {
         return "You dropped the " + item.identifier() + ".";
     }
 
+    /**
+     * Returns a string describing the contents of the player's inventory.
+     *
+     * @return The description of the player's inventory as a string.
+     */
     public String showInventory() {
         return inventory.listItemsAsString();
     }
 
+    /**
+     * Talks to a character at the player's location.
+     *
+     * @param characterIdentifier The identifier of the character to talk to.
+     * @return A string describing the outcome of the talk operation, which is the character's dialogue if they exist.
+     */
     public String talkTo(String characterIdentifier) {
         Optional<Character> charOpt = location.getCharacter(characterIdentifier);
         if (charOpt.isEmpty()) {
@@ -59,6 +105,13 @@ public class Player {
         return charOpt.get().talk();
     }
 
+    /**
+     * Gives one or more items to a character at the player's location.
+     *
+     * @param characterIdentifier The identifier of the character to give to.
+     * @param itemIdentifiers     The identifiers of the items to give.
+     * @return A string describing the outcome of the give operation.
+     */
     public String give(String characterIdentifier, List<String> itemIdentifiers) {
         Optional<Character> characterOpt = location.getCharacter(characterIdentifier);
         if (characterOpt.isEmpty()) {
@@ -77,6 +130,13 @@ public class Player {
         return buildGiveMessage(character, giveResult, abandonedItems);
     }
 
+    /**
+     * Uses one or more items on a fixture at the player's location.
+     *
+     * @param fixtureIdentifier The identifier of the fixture to interact with.
+     * @param itemIdentifiers   The identifiers of the items to use.
+     * @return A string describing the outcome of the use operation.
+     */
     public String useOn(String fixtureIdentifier, List<String> itemIdentifiers) {
         Optional<Fixture> fixtureOpt = location.getFixture(fixtureIdentifier);
         if (fixtureOpt.isEmpty()) {
@@ -95,6 +155,12 @@ public class Player {
         return buildUseOnMessage(fixture, giveResult, abandonedItems);
     }
 
+    /**
+     * Moves the player to a destination connected to the player's current location.
+     *
+     * @param locationIdentifier The identifier of the destination location.
+     * @return A string describing the outcome of the move operation.
+     */
     public String moveTo(String locationIdentifier) {
         GetDestinationResult destinationResult = location.getLocation(locationIdentifier);
         switch (destinationResult.status()) {
@@ -110,6 +176,13 @@ public class Player {
         return "";
     }
 
+    /**
+     * Unlocks the exit to a destination location with a key.
+     *
+     * @param locationIdentifier The identifier of the destination location.
+     * @param keyIdentifier      The identifier of the key to use.
+     * @return A string describing the outcome of the unlock operation.
+     */
     public String unlockExitTo(String locationIdentifier, String keyIdentifier) {
         Optional<Item> keyOpt = inventory.get(keyIdentifier);
         if (keyOpt.isEmpty()) {
@@ -130,6 +203,17 @@ public class Player {
         return "";
     }
 
+    /**
+     * Handles the result of an exchange by adding/removing items to/from the player's inventory.
+     * <p>
+     * All consumed and withheld items in the exchange result are removed from the player's inventory.
+     * <p>
+     * Rewarded items are added to the player's inventory as long as it is not full. Once the inventory is full, excess
+     * items are left at the location.
+     *
+     * @param exchangeResult The <code>ExchangeResult</code> to handle.
+     * @return A list of <code>Item</code>s left behind at the player's location.
+     */
     private List<Item> handleExchangeResult(ExchangeResult exchangeResult) {
         for (Item consumedItem : exchangeResult.getConsumedItems()) {
             inventory.remove(consumedItem.identifier());
@@ -151,6 +235,13 @@ public class Player {
         return abandonedItems;
     }
 
+    /**
+     * Builds a message listing the items that do not exist in the player's inventory.
+     *
+     * @param itemIdentifiers The identifiers that were searched for in the inventory.
+     * @param actualItems     The list of items that actually exist in the inventory.
+     * @return A string listing the missing items.
+     */
     private String buildMissingItemsMessage(List<String> itemIdentifiers, List<Item> actualItems) {
         List<String> actualItemIds = actualItems.stream().map(Item::identifier).toList();
         List<String> nonExistentIds = itemIdentifiers.stream().filter(id -> !actualItemIds.contains(id)).toList();
@@ -158,6 +249,14 @@ public class Player {
                              StringUtils.joinWithAnd(nonExistentIds));
     }
 
+    /**
+     * Builds a message explaining the result of the give operation.
+     *
+     * @param character      The character that was given to.
+     * @param exchangeResult The result of the give operation.
+     * @param abandonedItems The list of rewards abandoned at the location because the player's inventory is full.
+     * @return A string describing the give result.
+     */
     private String buildGiveMessage(Character character, ExchangeResult exchangeResult, List<Item> abandonedItems) {
         List<String> messages = new ArrayList<>();
         if (!exchangeResult.getRejectedItems().isEmpty()) {
@@ -187,6 +286,14 @@ public class Player {
         return String.join("\n\n", messages);
     }
 
+    /**
+     * Builds a message explaining the result of the use operation.
+     *
+     * @param fixture        The fixture that was interacted with.
+     * @param exchangeResult The result of the use operation.
+     * @param abandonedItems The list of rewards abandoned at the location because the player's inventory is full.
+     * @return A string describing the use result.
+     */
     private String buildUseOnMessage(Fixture fixture, ExchangeResult exchangeResult, List<Item> abandonedItems) {
         List<String> messages = new ArrayList<>();
         if (!exchangeResult.getRejectedItems().isEmpty()) {
@@ -215,6 +322,12 @@ public class Player {
         return String.join("\n\n", messages);
     }
 
+    /**
+     * Builds a message listing the items abandoned at the player's location because their inventory is full.
+     *
+     * @param items The abandoned items.
+     * @return A string listing the abandoned items.
+     */
     private String buildAbandonedItemsMessage(List<Item> items) {
         List<String> itemNames = items.stream().map(Item::identifier).toList();
         return String.format(

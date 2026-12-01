@@ -7,6 +7,11 @@ import java.util.regex.Matcher;
 
 import static utils.StringUtils.splitAndDedupe;
 
+/**
+ * A class representing the use operation, which lets the player use one or more items on a fixture.
+ *
+ * @author Quang Tung Ta
+ */
 public class UseCommand extends Command {
     private List<String> itemIdentifiers;
     private String fixtureIdentifier;
@@ -25,6 +30,12 @@ public class UseCommand extends Command {
         return CommandConstants.USE_COMMAND_DESCRIPTION;
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * This operation saves the item identifiers and fixture identifier arguments provided by the user into the command's
+     * internal state.
+     */
     @Override
     protected CommandParseStatus parse(String userInput) {
         Matcher matcher = CommandConstants.USE_COMMAND_PATTERN.matcher(userInput);

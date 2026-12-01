@@ -4,6 +4,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * A class representing the default level of the game with normal difficulty.
+ *
+ * @author Quang Tung Ta, Abdullah Sajid
+ */
 public class DefaultLevel extends Level {
     private static final int PLAYER_INVENTORY_SIZE = 5;
 
@@ -22,17 +27,22 @@ public class DefaultLevel extends Level {
     @Override
     public void start() {
         System.out.println("""
-                           Welcome to Brussels! You've just arrived in the city to begin your university adventure, and things are off to a pretty good start. Your new apartment building has everything you could ask for: friendly neighbours, decent facilities and a great location. Well, almost everything.
-                           
-                           There's just one problem: the automatic door lock. Somehow, you've managed to leave your keys inside your room, and now you're stuck outside with no way of getting in. You could call the building's emergency service, but a €50 fee seems like a ridiculous amount to pay for such a silly mistake.
-                           
-                           Instead, you've decided to take matters into your own hands. Your room has a window, and surely there's a way to get inside through it. With a bit of luck, some helpful neighbours and whatever useful things you can find around the building, you might just pull this off.
-                           
-                           Time to explore, make some friends and get creative. After all, you've got a room to get into and €50 worth of groceries to buy!
-                           
-                           Enter 'help' to see all available commands.""");
+                                   Welcome to Brussels! You've just arrived in the city to begin your university adventure, and things are off to a pretty good start. Your new apartment building has everything you could ask for: friendly neighbours, decent facilities and a great location. Well, almost everything.
+                                   
+                                   There's just one problem: the automatic door lock. Somehow, you've managed to leave your keys inside your room, and now you're stuck outside with no way of getting in. You could call the building's emergency service, but a €50 fee seems like a ridiculous amount to pay for such a silly mistake.
+                                   
+                                   Instead, you've decided to take matters into your own hands. Your room has a window, and surely there's a way to get inside through it. With a bit of luck, some helpful neighbours and whatever useful things you can find around the building, you might just pull this off.
+                                   
+                                   Time to explore, make some friends and get creative. After all, you've got a room to get into and €50 worth of groceries to buy!
+                                   
+                                   Enter 'help' to see all available commands.""");
     }
 
+    /**
+     * Creates the locations for this level and link them together.
+     *
+     * @return A map where the keys are the location names and the values are the locations themselves.
+     */
     private Map<String, Location> initializeLocations() {
         Map<String, Location> locations = new HashMap<>();
 
@@ -111,6 +121,11 @@ public class DefaultLevel extends Level {
         return locations;
     }
 
+    /**
+     * Adds items to the provided locations.
+     *
+     * @param locations The locations in the level.
+     */
     private void initializeItems(Map<String, Location> locations) {
         locations.get("f2Bathroom").addItem(new Item("ring", "A fancy, shiny gold ring."));
         locations.get("f1Bathroom").addItem(new Item("Hair clip", "A beautiful handmade hair clip."));
@@ -123,6 +138,11 @@ public class DefaultLevel extends Level {
                 .addItem(new Item("Pepperoni", "A classic pizza topping."));
     }
 
+    /**
+     * Add characters to the provided locations.
+     *
+     * @param locations The locations in the level.
+     */
     private void initializeCharacters(Map<String, Location> locations) {
         // Alex
         Character alex = new Character("Alex", "Alex",
@@ -181,6 +201,11 @@ public class DefaultLevel extends Level {
         locations.get("kitchen").addCharacter(stuart);
     }
 
+    /**
+     * Adds fixtures to the provided locations.
+     *
+     * @param locations The locations in the level.
+     */
     private void initializeFixtures(Map<String, Location> locations) {
         ExchangeTable windowExchangeTable = new ExchangeTable.Builder().addEntry(
                 new ExchangeTableEntry.Builder().addItem("wash line", ItemConsumption.CONSUMED)
@@ -210,10 +235,10 @@ public class DefaultLevel extends Level {
     protected void win() {
         super.win();
         System.out.println("""
-                           Congratulations! You've done it! After exploring the building, meeting its residents and solving a surprising number of problems along the way, you've finally managed to get back into your room.
-                           
-                           It wasn't exactly the most conventional way to spend an evening, but at least you didn't have to waste €50 on the emergency service. Your neighbours might have a few stories to tell about you tomorrow, but that's a problem for another day.
-                           
-                           You can finally put your feet up, relax and enjoy the comfort of your own room. Welcome to university life in Brussels! Just one piece of advice for next time: don't forget your keys.""");
+                                   Congratulations! You've done it! After exploring the building, meeting its residents and solving a surprising number of problems along the way, you've finally managed to get back into your room.
+                                   
+                                   It wasn't exactly the most conventional way to spend an evening, but at least you didn't have to waste €50 on the emergency service. Your neighbours might have a few stories to tell about you tomorrow, but that's a problem for another day.
+                                   
+                                   You can finally put your feet up, relax and enjoy the comfort of your own room. Welcome to university life in Brussels! Just one piece of advice for next time: don't forget your keys.""");
     }
 }

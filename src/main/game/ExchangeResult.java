@@ -151,10 +151,25 @@ public class ExchangeResult {
      * A builder class to help make the construction of a new exchange result more elegant.
      */
     public static class Builder {
+        /**
+         * Mirrors <code>ExchangeResult.rejectedItems</code>.
+         */
         private List<Item> rejectedItems;
+        /**
+         * Mirrors <code>ExchangeResult.consumedItems</code>.
+         */
         private List<Item> consumedItems;
+        /**
+         * Mirrors <code>ExchangeResult.returnedItems</code>.
+         */
         private List<Item> returnedItems;
+        /**
+         * Mirrors <code>ExchangeResult.rewardedItems</code>.
+         */
         private List<Item> rewardedItems;
+        /**
+         * Mirrors <code>ExchangeResult.withheldItems</code>.
+         */
         private List<Item> withheldItems;
 
         /**

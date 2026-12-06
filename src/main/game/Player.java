@@ -244,7 +244,9 @@ public class Player {
      */
     private String buildMissingItemsMessage(List<String> itemIdentifiers, List<Item> actualItems) {
         List<String> actualItemIds = actualItems.stream().map(Item::identifier).toList();
-        List<String> nonExistentIds = itemIdentifiers.stream().filter(id -> !actualItemIds.contains(id)).toList();
+        List<String> nonExistentIds = itemIdentifiers.stream()
+                .filter(id -> actualItemIds.stream().noneMatch(actualId -> actualId.equalsIgnoreCase(id)))
+                .toList();
         return String.format("You don't have these items in your inventory: %s.",
                              StringUtils.joinWithAnd(nonExistentIds));
     }

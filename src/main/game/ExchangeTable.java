@@ -77,7 +77,9 @@ public class ExchangeTable {
                 tmpInventory.removeAll(result.getConsumedItems());
                 tmpInventory.removeAll(result.getReturnedItems());
             }
-            finalResult.addWithheldItems(tmpInventory);
+            List<Item> withheldItems = new ArrayList<>(tmpInventory);
+            withheldItems.retainAll(items);
+            finalResult.addWithheldItems(withheldItems);
         }
 
         return finalResult;

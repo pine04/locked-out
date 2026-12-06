@@ -40,8 +40,47 @@ public class TalkCommandTest {
     }
 
     @Test
+    public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
+        CommandParseStatus status = command.tryParse("tALk tO ALEx");
+        command.execute();
+
+        assertEquals(CommandParseStatus.SUCCESS, status);
+        verify(player).talkTo("alex");
+    }
+
+    @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
+        CommandParseStatus status = command.tryParse("talk too alex");
+        assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
+    }
+
+    @Test
+    public void givenCommandWithNoCharacterArgument_whenParse_shouldReturnWrongSyntaxStatus() {
         CommandParseStatus status = command.tryParse("talk to");
+
+        assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
+    }
+
+    @Test
+    public void givenCommandWithEmptyCharacterId_whenParse_shouldReturnWrongSyntaxStatus() {
+        CommandParseStatus status = command.tryParse("talk to    ");
+
+        assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
+    }
+
+    @Test
+    public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldExecuteWithCorrectlyTrimmedParameters() {
+        CommandParseStatus status = command.tryParse("   talk    to     alex        ");
+        command.execute();
+
+        assertEquals(CommandParseStatus.SUCCESS, status);
+        verify(player).talkTo("alex");
+    }
+
+    @Test
+    public void givenIncorrectCommandStartingWithTalkTo_whenParse_shouldReturnWrongSyntaxStatus() {
+        CommandParseStatus status = command.tryParse("talk tooasdasd");
+
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 

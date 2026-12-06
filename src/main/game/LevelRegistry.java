@@ -36,8 +36,8 @@ public class LevelRegistry {
      * @param description   The level's description.
      */
     public void registerLevel(String identifier, Supplier<Level> levelSupplier, String description) {
-        levelSuppliers.put(identifier, levelSupplier);
-        levelDescriptions.put(identifier, description);
+        levelSuppliers.put(identifier.toLowerCase(), levelSupplier);
+        levelDescriptions.put(identifier.toLowerCase(), description);
     }
 
     /**
@@ -59,6 +59,6 @@ public class LevelRegistry {
      * @return The supplier function for the level.
      */
     public Supplier<Level> getLevelSupplier(String identifier) {
-        return levelSuppliers.get(identifier);
+        return levelSuppliers.get(identifier.toLowerCase());
     }
 }

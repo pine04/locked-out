@@ -100,7 +100,7 @@ public class DefaultLevel extends Level {
         locations.put("laundryRoom", laundryRoom);
 
         // Connect the locations
-        Location.connect(f2Hallway, alexRoom, "pizza");
+        Location.connect(f2Hallway, alexRoom, "Pizza");
         Location.connect(f2Hallway, julianRoom);
         Location.connect(f2Hallway, f2Toilet);
         Location.connect(f2Hallway, f2Bathroom);
@@ -116,7 +116,7 @@ public class DefaultLevel extends Level {
 
         Location.connect(f0Hallway, fNeg1Hallway);
         Location.connect(fNeg1Hallway, kitchen);
-        Location.connect(fNeg1Hallway, laundryRoom, "laundry room key");
+        Location.connect(fNeg1Hallway, laundryRoom, "Laundry Room Key");
 
         return locations;
     }
@@ -127,12 +127,12 @@ public class DefaultLevel extends Level {
      * @param locations The locations in the level.
      */
     private void initializeItems(Map<String, Location> locations) {
-        locations.get("f2Bathroom").addItem(new Item("ring", "A fancy, shiny gold ring."));
-        locations.get("f1Bathroom").addItem(new Item("Hair clip", "A beautiful handmade hair clip."));
+        locations.get("f2Bathroom").addItem(new Item("Ring", "A fancy, shiny gold ring."));
+        locations.get("f1Bathroom").addItem(new Item("Hair Clip", "A beautiful handmade hair clip."));
         locations.get("f1Toilet").addItem(new Item("Shampoo", "Somehow you found this in the toilet..."));
         locations.get("maintenanceRoom")
-                .addItem(new Item("screwdriver", "Handy in DIY projects."))
-                .addItem(new Item("wire cutter", "Handy in DIY projects."));
+                .addItem(new Item("Screwdriver", "Handy in DIY projects."))
+                .addItem(new Item("Wire cutter", "Handy in DIY projects."));
         locations.get("kitchen")
                 .addItem(new Item("Frozen Pizza Base", "It's frozen solid, but should soften in the oven."))
                 .addItem(new Item("Pepperoni", "A classic pizza topping."));
@@ -168,7 +168,7 @@ public class DefaultLevel extends Level {
 
         // Maria
         ExchangeTable mariaExchangeTable = new ExchangeTable.Builder().addEntry(
-                new ExchangeTableEntry.Builder().addItem("ring", ItemConsumption.CONSUMED)
+                new ExchangeTableEntry.Builder().addItem("Ring", ItemConsumption.CONSUMED)
                         .maxTimesRewarded(1)
                         .reward(() -> List.of(
                                 new Item("Laundry Room Key", "An old key that opens the door to the laundry room.")))
@@ -185,8 +185,8 @@ public class DefaultLevel extends Level {
 
         // Emma
         ExchangeTable emmaExchangeTable = new ExchangeTable.Builder().addEntry(
-                new ExchangeTableEntry.Builder().addItem("hair clip", ItemConsumption.CONSUMED)
-                        .addItem("shampoo", ItemConsumption.CONSUMED)
+                new ExchangeTableEntry.Builder().addItem("Hair Clip", ItemConsumption.CONSUMED)
+                        .addItem("Shampoo", ItemConsumption.CONSUMED)
                         .maxTimesRewarded(1)
                         .reward(() -> List.of(new Item("Tomato Sauce", "Smells Italian.")))
                         .build()).build();
@@ -208,24 +208,24 @@ public class DefaultLevel extends Level {
      */
     private void initializeFixtures(Map<String, Location> locations) {
         ExchangeTable windowExchangeTable = new ExchangeTable.Builder().addEntry(
-                new ExchangeTableEntry.Builder().addItem("wash line", ItemConsumption.CONSUMED)
+                new ExchangeTableEntry.Builder().addItem("Wash Line", ItemConsumption.CONSUMED)
                         .maxTimesRewarded(1)
                         .sideEffect(this::win)
                         .build()).build();
-        Fixture window = new Fixture("window", "Window", windowExchangeTable);
+        Fixture window = new Fixture("Window", "Window", windowExchangeTable);
         locations.get("alexRoom").addFixture(window);
 
         ExchangeTable ovenExchangeTable = new ExchangeTable.Builder().addEntry(
-                new ExchangeTableEntry.Builder().addItem("frozen pizza base", ItemConsumption.CONSUMED)
-                        .addItem("pepperoni", ItemConsumption.CONSUMED)
-                        .addItem("cheese", ItemConsumption.CONSUMED)
-                        .addItem("tomato sauce", ItemConsumption.CONSUMED)
+                new ExchangeTableEntry.Builder().addItem("Frozen Pizza Base", ItemConsumption.CONSUMED)
+                        .addItem("Pepperoni", ItemConsumption.CONSUMED)
+                        .addItem("Cheese", ItemConsumption.CONSUMED)
+                        .addItem("Tomato Sauce", ItemConsumption.CONSUMED)
                         .reward(() -> List.of(new Item("Pizza", "Great for sharing, or not.")))
                         .build()).build();
         locations.get("kitchen").addFixture(new Fixture("Oven", "Oven", ovenExchangeTable));
 
         ExchangeTable dryingRackExchangeTable = new ExchangeTable.Builder().addEntry(
-                new ExchangeTableEntry.Builder().addItem("wire cutter", ItemConsumption.RETURNED)
+                new ExchangeTableEntry.Builder().addItem("Wire Cutter", ItemConsumption.RETURNED)
                         .reward(() -> List.of(new Item("Wash Line", "It looks as durable as a rope.")))
                         .build()).build();
         locations.get("laundryRoom").addFixture(new Fixture("Drying Rack", "Drying Rack", dryingRackExchangeTable));

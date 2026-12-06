@@ -68,7 +68,7 @@ public class Game {
     private void initializeLevelList() {
         levelRegistry = new LevelRegistry();
 
-        levelRegistry.registerLevel("default", DefaultLevel::new, "Play Locked Out at the normal difficulty.");
+        levelRegistry.registerLevel("Default", DefaultLevel::new, "Play Locked Out at the normal difficulty.");
     }
 
     /**
@@ -88,17 +88,19 @@ public class Game {
      * Prompts the player to select a level from the level registry.
      */
     private void selectLevel() {
-        System.out.println("Welcome to Locked Out! Please select a level to start. Enter 'quit' to exit the game.");
+        System.out.println("-".repeat(20));
+        System.out.println("Welcome to Locked Out! Please select a level to start. Enter 'quit' to exit the game.\n");
         System.out.println(levelRegistry.levelList());
 
         while (true) {
-            String input = getInput().strip().toLowerCase();
+            String input = getInput().strip();
             Supplier<Level> levelSupplier = levelRegistry.getLevelSupplier(input);
             if (levelSupplier != null) {
+                System.out.printf("Selected level: %s.%n%n", input);
                 currentLevel = levelSupplier.get();
                 currentLevel.initializeLevel();
                 break;
-            } else if (input.equals("quit")) {
+            } else if (input.equalsIgnoreCase("quit")) {
                 stop();
                 break;
             } else {

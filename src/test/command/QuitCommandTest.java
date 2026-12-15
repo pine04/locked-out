@@ -1,7 +1,6 @@
 package command;
 
 import game.Game;
-import game.Player;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -24,7 +23,7 @@ public class QuitCommandTest {
 
     @Test
     public void givenCorrectCommand_whenParseAndExecute_shouldCallGameStop() {
-        CommandParseStatus status = command.tryParse("quit");
+        CommandParseStatus status = command.parse("quit");
         String result = command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -34,7 +33,7 @@ public class QuitCommandTest {
 
     @Test
     public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldCallGameStop() {
-        CommandParseStatus status = command.tryParse("qUIt");
+        CommandParseStatus status = command.parse("qUIt");
         String result = command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -44,14 +43,14 @@ public class QuitCommandTest {
 
     @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("quit the game");
+        CommandParseStatus status = command.parse("quit the game");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldCallGameStop() {
-        CommandParseStatus status = command.tryParse("   quit        ");
+        CommandParseStatus status = command.parse("   quit        ");
         String result = command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -61,14 +60,14 @@ public class QuitCommandTest {
 
     @Test
     public void givenIncorrectCommandStartingWithQuit_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("quitasdasdasd");
+        CommandParseStatus status = command.parse("quitasdasdasd");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
-        CommandParseStatus status = command.tryParse("exit");
+        CommandParseStatus status = command.parse("exit");
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }

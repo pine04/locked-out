@@ -34,7 +34,7 @@ public class UseCommandTest {
 
     @Test
     public void givenCorrectCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("use pizza base, pepperoni -> oven");
+        CommandParseStatus status = command.parse("use pizza base, pepperoni -> oven");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -43,7 +43,7 @@ public class UseCommandTest {
 
     @Test
     public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("USe pizZA BASe, pEPPEroni -> OVEN");
+        CommandParseStatus status = command.parse("USe pizZA BASe, pEPPEroni -> OVEN");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -52,35 +52,35 @@ public class UseCommandTest {
 
     @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("use pizza base, pepperoni on oven");
+        CommandParseStatus status = command.parse("use pizza base, pepperoni on oven");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithNoItemArgument_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("use    -> oven");
+        CommandParseStatus status = command.parse("use    -> oven");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithNoCharacterArgument_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("use pizza base ->   ");
+        CommandParseStatus status = command.parse("use pizza base ->   ");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithEmptyItemIds_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("use   ,   ,  , -> oven");
+        CommandParseStatus status = command.parse("use   ,   ,  , -> oven");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithDuplicateItemIds_whenParse_shouldExecuteWithDedupedIds() {
-        CommandParseStatus status = command.tryParse("use ring,ring,RiNG  ,  RIng, rING -> oven");
+        CommandParseStatus status = command.parse("use ring,ring,RiNG  ,  RIng, rING -> oven");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -90,7 +90,7 @@ public class UseCommandTest {
     @Test
     public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldExecuteWithCorrectlyTrimmedParameters() {
         CommandParseStatus status =
-                command.tryParse("   use    pizza base,    tomato    sauce     , pepperoni      ->     oven        ");
+                command.parse("   use    pizza base,    tomato    sauce     , pepperoni      ->     oven        ");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -99,7 +99,7 @@ public class UseCommandTest {
 
     @Test
     public void givenCommandWithSomeBlankItemIds_whenParseAndExecute_shouldExecuteWithNoBlankParameters() {
-        CommandParseStatus status = command.tryParse("use pizza base, ,pepperoni  -> oven");
+        CommandParseStatus status = command.parse("use pizza base, ,pepperoni  -> oven");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -108,14 +108,14 @@ public class UseCommandTest {
 
     @Test
     public void givenIncorrectCommandStartingWithUse_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("useasdasdasd");
+        CommandParseStatus status = command.parse("useasdasdasd");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
-        CommandParseStatus status = command.tryParse("cook pizza base, pepperoni -> oven");
+        CommandParseStatus status = command.parse("cook pizza base, pepperoni -> oven");
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }

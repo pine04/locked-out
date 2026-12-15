@@ -33,7 +33,7 @@ public class PickUpCommand extends Command {
      * This operation saves the item identifier argument provided by the user into the command's internal state.
      */
     @Override
-    protected CommandParseStatus parse(String userInput) {
+    protected CommandParseStatus handleParse(String userInput) {
         Matcher matcher = CommandConstants.PICK_UP_COMMAND_PATTERN.matcher(userInput);
 
         if (matcher.matches()) {

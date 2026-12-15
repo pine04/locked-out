@@ -32,7 +32,7 @@ public class TalkCommand extends Command {
      * This operation saves the character identifier argument provided by the user into the command's internal state.
      */
     @Override
-    protected CommandParseStatus parse(String userInput) {
+    protected CommandParseStatus handleParse(String userInput) {
         Matcher matcher = CommandConstants.TALK_TO_COMMAND_PATTERN.matcher(userInput);
 
         if (matcher.matches()) {

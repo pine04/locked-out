@@ -23,7 +23,7 @@ public class QuitCommand extends Command {
     }
 
     @Override
-    public CommandParseStatus parse(String userInput) {
+    public CommandParseStatus handleParse(String userInput) {
         if (userInput.equals(CommandConstants.QUIT_COMMAND_SYNTAX)) {
             return CommandParseStatus.SUCCESS;
         } else if (userInput.startsWith(CommandConstants.QUIT_COMMAND_SYNTAX)) {

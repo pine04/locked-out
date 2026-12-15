@@ -37,7 +37,7 @@ public class GiveCommand extends Command {
      * command's internal state.
      */
     @Override
-    protected CommandParseStatus parse(String userInput) {
+    protected CommandParseStatus handleParse(String userInput) {
         Matcher matcher = CommandConstants.GIVE_COMMAND_PATTERN.matcher(userInput);
 
         if (matcher.matches()) {

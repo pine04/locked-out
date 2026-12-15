@@ -29,7 +29,7 @@ public class HelpCommand extends Command {
     }
 
     @Override
-    public CommandParseStatus parse(String userInput) {
+    public CommandParseStatus handleParse(String userInput) {
         if (userInput.equals(CommandConstants.HELP_COMMAND_SYNTAX)) {
             return CommandParseStatus.SUCCESS;
         } else if (userInput.startsWith(CommandConstants.HELP_COMMAND_SYNTAX)) {

@@ -32,7 +32,7 @@ public class PickUpCommandTest {
 
     @Test
     public void givenCorrectCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("pick up ring");
+        CommandParseStatus status = command.parse("pick up ring");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -41,7 +41,7 @@ public class PickUpCommandTest {
 
     @Test
     public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("PIcK up rINg");
+        CommandParseStatus status = command.parse("PIcK up rINg");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -50,28 +50,28 @@ public class PickUpCommandTest {
 
     @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("pick upp ring");
+        CommandParseStatus status = command.parse("pick upp ring");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithNoItemArgument_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("pick up");
+        CommandParseStatus status = command.parse("pick up");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithEmptyItemIds_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("pick up     ");
+        CommandParseStatus status = command.parse("pick up     ");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldExecuteWithCorrectlyTrimmedParameters() {
-        CommandParseStatus status = command.tryParse("   pick    up     ring        ");
+        CommandParseStatus status = command.parse("   pick    up     ring        ");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -80,14 +80,14 @@ public class PickUpCommandTest {
 
     @Test
     public void givenIncorrectCommandStartingWithPickUp_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("pick upasdasdasd");
+        CommandParseStatus status = command.parse("pick upasdasdasd");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
-        CommandParseStatus status = command.tryParse("grab ring");
+        CommandParseStatus status = command.parse("grab ring");
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }

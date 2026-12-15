@@ -32,7 +32,7 @@ public class TalkCommandTest {
 
     @Test
     public void givenCorrectCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("talk to alex");
+        CommandParseStatus status = command.parse("talk to alex");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -41,7 +41,7 @@ public class TalkCommandTest {
 
     @Test
     public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("tALk tO ALEx");
+        CommandParseStatus status = command.parse("tALk tO ALEx");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -50,27 +50,27 @@ public class TalkCommandTest {
 
     @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("talk too alex");
+        CommandParseStatus status = command.parse("talk too alex");
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithNoCharacterArgument_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("talk to");
+        CommandParseStatus status = command.parse("talk to");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithEmptyCharacterId_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("talk to    ");
+        CommandParseStatus status = command.parse("talk to    ");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldExecuteWithCorrectlyTrimmedParameters() {
-        CommandParseStatus status = command.tryParse("   talk    to     alex        ");
+        CommandParseStatus status = command.parse("   talk    to     alex        ");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -79,14 +79,14 @@ public class TalkCommandTest {
 
     @Test
     public void givenIncorrectCommandStartingWithTalkTo_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("talk tooasdasd");
+        CommandParseStatus status = command.parse("talk tooasdasd");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
-        CommandParseStatus status = command.tryParse("speak to alex");
+        CommandParseStatus status = command.parse("speak to alex");
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
 }

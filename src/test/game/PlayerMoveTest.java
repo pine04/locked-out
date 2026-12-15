@@ -27,7 +27,7 @@ public class PlayerMoveTest {
     @Test
     public void givenIdForExistingAndUnlockedDestination_whenMoveTo_shouldMovePlayerToDestination() {
         GetDestinationResult destinationResult = new GetDestinationResult(GetDestinationStatus.SUCCESS, Optional.of(destination), "");
-        when(location.getLocation("kitchen")).thenReturn(destinationResult);
+        when(location.getDestination("kitchen")).thenReturn(destinationResult);
 
         String result = player.moveTo("kitchen");
 
@@ -37,7 +37,7 @@ public class PlayerMoveTest {
     @Test
     public void givenIdForExistingButLockedDestination_whenMoveTo_shouldNotMovePlayerToDestination() {
         GetDestinationResult destinationResult = new GetDestinationResult(GetDestinationStatus.EXIT_LOCKED, Optional.empty(), "kitchen key");
-        when(location.getLocation("kitchen")).thenReturn(destinationResult);
+        when(location.getDestination("kitchen")).thenReturn(destinationResult);
 
         String result = player.moveTo("kitchen");
 
@@ -47,7 +47,7 @@ public class PlayerMoveTest {
     @Test
     public void givenIdForNonexistentDestination_whenMoveTo_shouldReturnCorrectMessageToPlayer() {
         GetDestinationResult destinationResult = new GetDestinationResult(GetDestinationStatus.NONEXISTENT_DESTINATION, Optional.empty(), "");
-        when(location.getLocation("kitchen")).thenReturn(destinationResult);
+        when(location.getDestination("kitchen")).thenReturn(destinationResult);
 
         String result = player.moveTo("kitchen");
 

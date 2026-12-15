@@ -26,7 +26,7 @@ public class LocationTest {
     public void givenExistingUnlockedDestination_whenGetLocation_shouldReturnResultWithDestination() {
         Location.connect(room, hallway);
 
-        GetDestinationResult result = room.getLocation("hallway");
+        GetDestinationResult result = room.getDestination("hallway");
 
         assertEquals(GetDestinationStatus.SUCCESS, result.status());
         assertEquals(hallway, result.location().orElse(null));
@@ -36,7 +36,7 @@ public class LocationTest {
     public void givenExistingLockedDestination_whenGetLocation_shouldReturnResultWithNoDestination() {
         Location.connect(room, hallway, "hallway key");
 
-        GetDestinationResult result = room.getLocation("hallway");
+        GetDestinationResult result = room.getDestination("hallway");
 
         assertEquals(GetDestinationStatus.EXIT_LOCKED, result.status());
         assertTrue(result.location().isEmpty());
@@ -44,7 +44,7 @@ public class LocationTest {
 
     @Test
     public void givenNonexistentDestination_whenGetLocation_shouldReturnResultWithNoDestination() {
-        GetDestinationResult result = room.getLocation("hallway");
+        GetDestinationResult result = room.getDestination("hallway");
 
         assertEquals(GetDestinationStatus.NONEXISTENT_DESTINATION, result.status());
         assertTrue(result.location().isEmpty());

@@ -78,7 +78,7 @@ public class Player {
         }
         Item item = itemOpt.get();
         inventory.remove(identifier);
-        location.leaveItem(item);
+        location.addItem(item);
         return "You dropped the " + item.identifier() + ".";
     }
 
@@ -162,7 +162,7 @@ public class Player {
      * @return A string describing the outcome of the move operation.
      */
     public String moveTo(String locationIdentifier) {
-        GetDestinationResult destinationResult = location.getLocation(locationIdentifier);
+        GetDestinationResult destinationResult = location.getDestination(locationIdentifier);
         switch (destinationResult.status()) {
             case SUCCESS:
                 location = destinationResult.location().orElse(location);
@@ -227,7 +227,7 @@ public class Player {
         for (Item rewardedItem : exchangeResult.getRewardedItems()) {
             boolean added = inventory.add(rewardedItem);
             if (!added) {
-                location.leaveItem(rewardedItem);
+                location.addItem(rewardedItem);
                 abandonedItems.add(rewardedItem);
             }
         }

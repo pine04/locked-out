@@ -73,22 +73,73 @@ public class Location {
     }
 
     /**
-     * Leaves an item at the location, allowing it to be picked up later.
+     * Returns a description of the location, including what items, characters, fixtures, and exits are available.
      *
-     * @param item The item to leave.
+     * @return The location's description as a string.
      */
-    public void leaveItem(Item item) {
-        items.add(item);
+    public String describe() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(description).append("\n");
+        if (!items.isEmpty()) {
+            sb.append("You see items: ");
+            for (Item item : items) {
+                sb.append(item.identifier()).append(", ");
+            }
+            sb.append("\n");
+        }
+        if (!characters.isEmpty()) {
+            sb.append("People here: ");
+            for (Character c : characters) {
+                sb.append(c.getName()).append(", ");
+            }
+            sb.append("\n");
+        }
+        if (!fixtures.isEmpty()) {
+            sb.append("You notice: ");
+            for (Fixture f : fixtures) {
+                sb.append(f.getName()).append(", ");
+            }
+            sb.append("\n");
+        }
+        if (items.isEmpty() && characters.isEmpty() && fixtures.isEmpty()) {
+            sb.append("There is nothing else here.\n");
+        }
+        return sb.toString();
     }
 
     /**
-     * Gets the fixture with the provided identifier.
+     * Adds an item to this location.
      *
-     * @param identifier The fixture's identifier.
-     * @return The fixture with the given identifier, wrapped inside an <code>Optional</code>.
+     * @param item The item to add.
+     * @return This location object, useful for chaining operations.
      */
-    public Optional<Fixture> getFixture(String identifier) {
-        return fixtures.stream().filter(fixture -> fixture.getIdentifier().equalsIgnoreCase(identifier)).findFirst();
+    public Location addItem(Item item) {
+        this.items.add(item);
+        return this;
+    }
+
+    /**
+     * Returns an item at this location that has the provided identifier.
+     *
+     * @param identifier The item's identifier.
+     * @return The item with the provided identifier, wrapped inside an <code>Optional</code>.
+     */
+    public Optional<Item> getItem(String identifier) {
+        for (Item item : items) {
+            if (item.identifier().equalsIgnoreCase(identifier)) {
+                return Optional.of(item);
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Removes an item from this location.
+     *
+     * @param item The item to remove.
+     */
+    public void removeItem(Item item) {
+        items.remove(item);
     }
 
     /**
@@ -99,17 +150,6 @@ public class Location {
      */
     public Location addCharacter(Character character) {
         characters.add(character);
-        return this;
-    }
-
-    /**
-     * Adds a fixture to the location.
-     *
-     * @param fixture The fixture to add.
-     * @return This location object, useful for chaining operations.
-     */
-    public Location addFixture(Fixture fixture) {
-        fixtures.add(fixture);
         return this;
     }
 
@@ -126,12 +166,33 @@ public class Location {
     }
 
     /**
-     * Gets a location connected to this location, if the exit to it is unlocked.
+     * Adds a fixture to the location.
      *
-     * @param identifier The target location's identifier.
+     * @param fixture The fixture to add.
+     * @return This location object, useful for chaining operations.
+     */
+    public Location addFixture(Fixture fixture) {
+        fixtures.add(fixture);
+        return this;
+    }
+
+    /**
+     * Gets the fixture with the provided identifier.
+     *
+     * @param identifier The fixture's identifier.
+     * @return The fixture with the given identifier, wrapped inside an <code>Optional</code>.
+     */
+    public Optional<Fixture> getFixture(String identifier) {
+        return fixtures.stream().filter(fixture -> fixture.getIdentifier().equalsIgnoreCase(identifier)).findFirst();
+    }
+
+    /**
+     * Gets a destination connected to this location, if the exit to it is unlocked.
+     *
+     * @param identifier The destination location's identifier.
      * @return A <code>GetDestinationResult</code> object representing the outcome of the operation.
      */
-    public GetDestinationResult getLocation(String identifier) {
+    public GetDestinationResult getDestination(String identifier) {
         Optional<Exit> exitOpt = exits.stream().filter(exit -> exit.leadsTo(identifier)).findFirst();
         if (exitOpt.isEmpty()) {
             return new GetDestinationResult(GetDestinationStatus.NONEXISTENT_DESTINATION, Optional.empty(), "");
@@ -172,75 +233,5 @@ public class Location {
      */
     public String getIdentifier() {
         return identifier;
-    }
-
-    /**
-     * Adds an item to this location.
-     *
-     * @param item The item to add.
-     * @return This location object, useful for chaining operations.
-     */
-    public Location addItem(Item item) {
-        this.items.add(item);
-        return this;
-    }
-
-    /**
-     * Returns an item at this location that has the provided identifier.
-     *
-     * @param identifier The item's identifier.
-     * @return The item with the provided identifier, wrapped inside an <code>Optional</code>.
-     */
-    public Optional<Item> getItem(String identifier) {
-        for (Item item : items) {
-            if (item.identifier().equalsIgnoreCase(identifier)) {
-                return Optional.of(item);
-            }
-        }
-        return Optional.empty();
-    }
-
-    /**
-     * Removes an item from this location.
-     *
-     * @param item The item to remove.
-     */
-    public void removeItem(Item item) {
-        items.remove(item);
-    }
-
-    /**
-     * Returns a description of the location, including what items, characters, fixtures, and exits are available.
-     *
-     * @return The location's description as a string.
-     */
-    public String describe() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(description).append("\n");
-        if (!items.isEmpty()) {
-            sb.append("You see items: ");
-            for (Item item : items) {
-                sb.append(item.identifier()).append(", ");
-            }
-            sb.append("\n");
-        }
-        if (!characters.isEmpty()) {
-            sb.append("People here: ");
-            for (Character c : characters) {
-                sb.append(c.getName()).append(", ");
-            }
-            sb.append("\n");
-        }
-        if (!fixtures.isEmpty()) {
-            sb.append("You notice: ");
-            for (Fixture f : fixtures) {
-                sb.append(f.getName()).append(", ");
-            }
-            sb.append("\n");
-        }
-        if (items.isEmpty() && characters.isEmpty() && fixtures.isEmpty()) {
-            sb.append("There is nothing else here.\n");
-        }
-        return sb.toString();
     }
 }

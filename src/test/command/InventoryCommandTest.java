@@ -77,4 +77,18 @@ public class InventoryCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenInventoryCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.INVENTORY_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenInventoryCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.INVENTORY_COMMAND_DESCRIPTION, description);
+    }
 }

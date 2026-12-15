@@ -89,4 +89,18 @@ public class TalkCommandTest {
         CommandParseStatus status = command.parse("speak to alex");
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenTalkCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.TALK_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenTalkCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.TALK_COMMAND_DESCRIPTION, description);
+    }
 }

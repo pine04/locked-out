@@ -91,4 +91,18 @@ public class PickUpCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenPickUpCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.PICK_UP_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenPickUpCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.PICK_UP_COMMAND_DESCRIPTION, description);
+    }
 }

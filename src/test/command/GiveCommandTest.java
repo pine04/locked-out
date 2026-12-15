@@ -118,4 +118,18 @@ public class GiveCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenGiveCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.GIVE_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenGiveCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.GIVE_COMMAND_DESCRIPTION, description);
+    }
 }

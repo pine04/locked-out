@@ -44,7 +44,7 @@ public class GiveCommand extends Command {
             itemIdentifiers = splitAndDedupe(matcher.group(1), ",");
             characterIdentifier = matcher.group(2).strip();
 
-            if (itemIdentifiers.isEmpty() || characterIdentifier.isBlank()) {
+            if (itemIdentifiers.isEmpty()) {
                 return CommandParseStatus.WRONG_SYNTAX;
             }
 

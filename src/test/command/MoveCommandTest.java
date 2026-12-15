@@ -91,4 +91,18 @@ public class MoveCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenMoveCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.MOVE_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenMoveCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.MOVE_COMMAND_DESCRIPTION, description);
+    }
 }

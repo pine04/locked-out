@@ -33,11 +33,11 @@ public class CommandConstants {
     public static final Pattern DROP_COMMAND_PATTERN = Pattern.compile("^drop\\s+(.+)$", Pattern.CASE_INSENSITIVE);
     public static final String DROP_COMMAND_START = "drop";
 
-    public static final String TALK_TO_COMMAND_SYNTAX = "talk to <character>";
-    public static final String TALK_TO_COMMAND_DESCRIPTION = "Talk to a character. Example: talk to Alex";
-    public static final Pattern TALK_TO_COMMAND_PATTERN =
+    public static final String TALK_COMMAND_SYNTAX = "talk to <character>";
+    public static final String TALK_COMMAND_DESCRIPTION = "Talk to a character. Example: talk to Alex";
+    public static final Pattern TALK_COMMAND_PATTERN =
             Pattern.compile("^talk to\\s+(.+)$", Pattern.CASE_INSENSITIVE);
-    public static final String TALK_TO_COMMAND_START = "talk to";
+    public static final String TALK_COMMAND_START = "talk to";
 
     public static final String GIVE_COMMAND_SYNTAX = "give <comma-separated list of items> -> <character>";
     public static final String GIVE_COMMAND_DESCRIPTION =

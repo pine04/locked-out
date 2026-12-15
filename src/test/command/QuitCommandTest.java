@@ -71,4 +71,18 @@ public class QuitCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenQuitCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.QUIT_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenQuitCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.QUIT_COMMAND_DESCRIPTION, description);
+    }
 }

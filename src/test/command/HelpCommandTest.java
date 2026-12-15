@@ -88,4 +88,18 @@ public class HelpCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenHelpCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.HELP_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenHelpCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.HELP_COMMAND_DESCRIPTION, description);
+    }
 }

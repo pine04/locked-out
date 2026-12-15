@@ -44,7 +44,7 @@ public class UseCommand extends Command {
             itemIdentifiers = splitAndDedupe(matcher.group(1), ",");
             fixtureIdentifier = matcher.group(2).strip();
 
-            if (itemIdentifiers.isEmpty() || fixtureIdentifier.isBlank()) {
+            if (itemIdentifiers.isEmpty()) {
                 return CommandParseStatus.WRONG_SYNTAX;
             }
 

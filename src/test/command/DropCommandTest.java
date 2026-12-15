@@ -91,4 +91,18 @@ public class DropCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenDropCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.DROP_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenDropCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.DROP_COMMAND_DESCRIPTION, description);
+    }
 }

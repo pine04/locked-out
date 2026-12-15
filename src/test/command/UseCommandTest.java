@@ -119,4 +119,18 @@ public class UseCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenUseCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.USE_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenUseCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.USE_COMMAND_DESCRIPTION, description);
+    }
 }

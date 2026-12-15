@@ -77,4 +77,18 @@ public class LookCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenLookCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.LOOK_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenLookCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.LOOK_COMMAND_DESCRIPTION, description);
+    }
 }

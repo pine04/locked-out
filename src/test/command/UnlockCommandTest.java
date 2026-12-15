@@ -91,4 +91,18 @@ public class UnlockCommandTest {
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }
+
+    @Test
+    public void givenUnlockCommand_whenCallGetSyntax_shouldReturnCorrectSyntax() {
+        String syntax = command.getSyntax();
+
+        assertEquals(CommandConstants.UNLOCK_COMMAND_SYNTAX, syntax);
+    }
+
+    @Test
+    public void givenUnlockCommand_whenCallGetDescription_shouldReturnCorrectDescription() {
+        String description = command.getDescription();
+
+        assertEquals(CommandConstants.UNLOCK_COMMAND_DESCRIPTION, description);
+    }
 }

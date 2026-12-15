@@ -18,12 +18,12 @@ public class TalkCommand extends Command {
 
     @Override
     public String getSyntax() {
-        return CommandConstants.TALK_TO_COMMAND_SYNTAX;
+        return CommandConstants.TALK_COMMAND_SYNTAX;
     }
 
     @Override
     public String getDescription() {
-        return CommandConstants.TALK_TO_COMMAND_DESCRIPTION;
+        return CommandConstants.TALK_COMMAND_DESCRIPTION;
     }
 
     /**
@@ -33,12 +33,12 @@ public class TalkCommand extends Command {
      */
     @Override
     protected CommandParseStatus handleParse(String userInput) {
-        Matcher matcher = CommandConstants.TALK_TO_COMMAND_PATTERN.matcher(userInput);
+        Matcher matcher = CommandConstants.TALK_COMMAND_PATTERN.matcher(userInput);
 
         if (matcher.matches()) {
             characterIdentifier = matcher.group(1);
             return CommandParseStatus.SUCCESS;
-        } else if (userInput.startsWith(CommandConstants.TALK_TO_COMMAND_START)) {
+        } else if (userInput.startsWith(CommandConstants.TALK_COMMAND_START)) {
             return CommandParseStatus.WRONG_SYNTAX;
         } else {
             return CommandParseStatus.NOT_RECOGNIZED;

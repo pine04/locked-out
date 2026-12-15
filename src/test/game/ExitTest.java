@@ -95,4 +95,11 @@ public class ExitTest {
 
         assertEquals(location, result.orElse(null));
     }
+
+    @Test
+    public void givenExit_whenCallGetDestinationName_shouldReturnDestinationName() {
+        Exit exit = new Exit(location);
+
+        assertEquals("kitchen", exit.getDestinationIdentifier());
+    }
 }

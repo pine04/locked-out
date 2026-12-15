@@ -61,7 +61,7 @@ public class Player {
             location.removeItem(item);
             return "You picked up the " + item.identifier() + ".";
         } else {
-            return "Your inventory is full!";
+            return "Your inventory is full! Consider dropping some items with 'drop <item>'.";
         }
     }
 

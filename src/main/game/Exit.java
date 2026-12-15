@@ -93,4 +93,12 @@ public class Exit {
     public String getAcceptedKey() {
         return acceptedKey;
     }
+
+    /**
+     * Returns the identifier of the destination.
+     * @return The destination's identifier as a string.
+     */
+    public String getDestinationIdentifier() {
+        return destination.getIdentifier();
+    }
 }

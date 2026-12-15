@@ -142,6 +142,19 @@ public class ExchangeTableEntryTest {
     }
 
     @Test
+    public void givenItemWithNullConsumption_whenCallTryExchange_shouldNotAddItemToConsumedOrReturnedItems() {
+        ExchangeTableEntry entry = new ExchangeTableEntry.Builder()
+                .addItem("pizza", null)
+                .maxTimesRewarded(1)
+                .build();
+
+        ExchangeResult result = entry.tryExchange(List.of(pizza));
+
+        assertTrue(result.getConsumedItems().isEmpty());
+        assertTrue(result.getReturnedItems().isEmpty());
+    }
+
+    @Test
     public void givenExchangeWithNoRewards_whenCallTryExchange_shouldReturnResultWithEmptyReward() {
         ExchangeTableEntry entry =
                 new ExchangeTableEntry.Builder().addItem("pizza", ItemConsumption.CONSUMED).maxTimesRewarded(1).build();

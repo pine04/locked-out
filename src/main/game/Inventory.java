@@ -38,9 +38,9 @@ public class Inventory {
         if (items.isEmpty()) {
             return "Your inventory is empty.";
         }
-        StringBuilder sb = new StringBuilder("Inventory:\n");
-        for (Item item : items) {
-            sb.append("- ").append(item.identifier()).append("\n");
+        StringBuilder sb = new StringBuilder("Inventory (%d/%d):".formatted(items.size(), capacity));
+        for (int i = 0; i < items.size(); i++) {
+            sb.append("\n").append(i + 1).append(". ").append(items.get(i).identifier());
         }
         return sb.toString();
     }

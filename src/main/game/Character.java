@@ -69,7 +69,10 @@ public class Character {
      * @return The result of the trade.
      */
     public ExchangeResult trade(List<Item> items) {
-        return exchangeTable.exchange(items);
+        if (exchangeTable != null) {
+            return exchangeTable.exchange(items);
+        }
+        return ExchangeResult.empty();
     }
 
     /**

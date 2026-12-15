@@ -86,7 +86,7 @@ public class Exit {
     }
 
     /**
-     * Returns the identifier of the key needed to unlock the exit.
+     * Returns the identifier of the key needed to unlock the exit. If no key is needed, the output is an empty string.
      *
      * @return The accepted key's identifier as a string.
      */

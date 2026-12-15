@@ -40,7 +40,7 @@ public class HelpCommandTest {
 
     @Test
     public void givenCorrectCommand_whenParseAndExecute_shouldReturnCommandList() {
-        CommandParseStatus status = command.tryParse("help");
+        CommandParseStatus status = command.parse("help");
         String result = command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -52,7 +52,7 @@ public class HelpCommandTest {
 
     @Test
     public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldExecute() {
-        CommandParseStatus status = command.tryParse("HeLp");
+        CommandParseStatus status = command.parse("HeLp");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -61,14 +61,14 @@ public class HelpCommandTest {
 
     @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("help me plz");
+        CommandParseStatus status = command.parse("help me plz");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldExecute() {
-        CommandParseStatus status = command.tryParse("   help        ");
+        CommandParseStatus status = command.parse("   help        ");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -77,14 +77,14 @@ public class HelpCommandTest {
 
     @Test
     public void givenIncorrectCommandStartingWithHelp_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("helpasdasdasd");
+        CommandParseStatus status = command.parse("helpasdasdasd");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
-        CommandParseStatus status = command.tryParse("information");
+        CommandParseStatus status = command.parse("information");
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }

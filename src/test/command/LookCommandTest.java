@@ -32,7 +32,7 @@ public class LookCommandTest {
 
     @Test
     public void givenCorrectCommand_whenParseAndExecute_shouldExecute() {
-        CommandParseStatus status = command.tryParse("look");
+        CommandParseStatus status = command.parse("look");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -41,7 +41,7 @@ public class LookCommandTest {
 
     @Test
     public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldExecute() {
-        CommandParseStatus status = command.tryParse("lOoK");
+        CommandParseStatus status = command.parse("lOoK");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -50,14 +50,14 @@ public class LookCommandTest {
 
     @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("look around");
+        CommandParseStatus status = command.parse("look around");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldExecute() {
-        CommandParseStatus status = command.tryParse("   look        ");
+        CommandParseStatus status = command.parse("   look        ");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -66,14 +66,14 @@ public class LookCommandTest {
 
     @Test
     public void givenIncorrectCommandStartingWithLook_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("lookasdasdasd");
+        CommandParseStatus status = command.parse("lookasdasdasd");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
-        CommandParseStatus status = command.tryParse("see");
+        CommandParseStatus status = command.parse("see");
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }

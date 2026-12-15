@@ -32,7 +32,7 @@ public class InventoryCommandTest {
 
     @Test
     public void givenCorrectCommand_whenParseAndExecute_shouldExecute() {
-        CommandParseStatus status = command.tryParse("inventory");
+        CommandParseStatus status = command.parse("inventory");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -41,7 +41,7 @@ public class InventoryCommandTest {
 
     @Test
     public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldExecute() {
-        CommandParseStatus status = command.tryParse("inVenTORy");
+        CommandParseStatus status = command.parse("inVenTORy");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -50,14 +50,14 @@ public class InventoryCommandTest {
 
     @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("inventory list items");
+        CommandParseStatus status = command.parse("inventory list items");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldExecute() {
-        CommandParseStatus status = command.tryParse("   inventory        ");
+        CommandParseStatus status = command.parse("   inventory        ");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -66,14 +66,14 @@ public class InventoryCommandTest {
 
     @Test
     public void givenIncorrectCommandStartingWithInventory_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("inventoryasdasdasd");
+        CommandParseStatus status = command.parse("inventoryasdasdasd");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
-        CommandParseStatus status = command.tryParse("check inventory");
+        CommandParseStatus status = command.parse("check inventory");
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }

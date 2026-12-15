@@ -34,7 +34,7 @@ public class UnlockCommand extends Command {
      * internal state.
      */
     @Override
-    protected CommandParseStatus parse(String userInput) {
+    protected CommandParseStatus handleParse(String userInput) {
         Matcher matcher = CommandConstants.UNLOCK_COMMAND_PATTERN.matcher(userInput);
 
         if (matcher.matches()) {

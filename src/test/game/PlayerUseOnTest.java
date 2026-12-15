@@ -151,7 +151,7 @@ public class PlayerUseOnTest {
 
         String result = player.useOn("oven", itemIds);
 
-        verify(location).leaveItem(reward);
+        verify(location).addItem(reward);
         assertEquals("""
                              You receive reward from oven as a reward.
                              

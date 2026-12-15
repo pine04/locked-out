@@ -32,7 +32,7 @@ public class UnlockCommandTest {
 
     @Test
     public void givenCorrectCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("unlock laundry w/ laundry room key");
+        CommandParseStatus status = command.parse("unlock laundry w/ laundry room key");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -41,7 +41,7 @@ public class UnlockCommandTest {
 
     @Test
     public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("UNLOCK laundry W/ LAUNDry room KEY");
+        CommandParseStatus status = command.parse("UNLOCK laundry W/ LAUNDry room KEY");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -50,28 +50,28 @@ public class UnlockCommandTest {
 
     @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("unlock laundry using laundry room key");
+        CommandParseStatus status = command.parse("unlock laundry using laundry room key");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithNoLocationArgument_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("unlock    w/ laundry room key");
+        CommandParseStatus status = command.parse("unlock    w/ laundry room key");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithNoKeyArgument_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("unlock laundry w/   ");
+        CommandParseStatus status = command.parse("unlock laundry w/   ");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldExecuteWithCorrectlyTrimmedParameters() {
-        CommandParseStatus status = command.tryParse("   unlock    laundry    w/ laundry    room   key        ");
+        CommandParseStatus status = command.parse("   unlock    laundry    w/ laundry    room   key        ");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -80,14 +80,14 @@ public class UnlockCommandTest {
 
     @Test
     public void givenIncorrectCommandStartingWithUnlock_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("unlockasdasdasd");
+        CommandParseStatus status = command.parse("unlockasdasdasd");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
-        CommandParseStatus status = command.tryParse("use laundry room key on laundry");
+        CommandParseStatus status = command.parse("use laundry room key on laundry");
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }

@@ -60,7 +60,7 @@ public class CommandParser {
      */
     public CommandParseResult parse(String userInput) {
         for (Command command : commandRegistry) {
-            CommandParseStatus status = command.tryParse(userInput);
+            CommandParseStatus status = command.parse(userInput);
             if (status == CommandParseStatus.SUCCESS) {
                 return new CommandParseResult(CommandParseStatus.SUCCESS, Optional.of(command));
             } else if (status == CommandParseStatus.WRONG_SYNTAX) {

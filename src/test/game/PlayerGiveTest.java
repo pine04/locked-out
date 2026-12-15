@@ -150,7 +150,7 @@ public class PlayerGiveTest {
 
         String result = player.give("Alex", itemIds);
 
-        verify(location).leaveItem(reward);
+        verify(location).addItem(reward);
         assertEquals("""
                              Alex gives you reward in return.
                              

@@ -42,9 +42,9 @@ public abstract class Command {
      * @param userInput The raw input entered by the user.
      * @return The status of parsing the input.
      */
-    public final CommandParseStatus tryParse(String userInput) {
+    public final CommandParseStatus parse(String userInput) {
         String cleanInput = preProcess(userInput);
-        return parse(cleanInput);
+        return handleParse(cleanInput);
     }
 
     /**
@@ -73,5 +73,5 @@ public abstract class Command {
      * @param userInput The user input.
      * @return The status of parsing the input.
      */
-    protected abstract CommandParseStatus parse(String userInput);
+    protected abstract CommandParseStatus handleParse(String userInput);
 }

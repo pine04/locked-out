@@ -23,7 +23,7 @@ public class LookCommand extends Command {
     }
 
     @Override
-    protected CommandParseStatus parse(String userInput) {
+    protected CommandParseStatus handleParse(String userInput) {
         if (userInput.equals(CommandConstants.LOOK_COMMAND_SYNTAX)) {
             return CommandParseStatus.SUCCESS;
         } else if (userInput.startsWith(CommandConstants.LOOK_COMMAND_SYNTAX)) {

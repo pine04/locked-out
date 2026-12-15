@@ -32,7 +32,7 @@ public class DropCommandTest {
 
     @Test
     public void givenCorrectCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("drop ring");
+        CommandParseStatus status = command.parse("drop ring");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -41,7 +41,7 @@ public class DropCommandTest {
 
     @Test
     public void givenCorrectCapitalizedCommand_whenParseAndExecute_shouldExecuteWithCorrectParameters() {
-        CommandParseStatus status = command.tryParse("drOP rINg");
+        CommandParseStatus status = command.parse("drOP rINg");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -50,28 +50,28 @@ public class DropCommandTest {
 
     @Test
     public void givenWrongSyntaxCommand_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("dropp ring");
+        CommandParseStatus status = command.parse("dropp ring");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithNoItemArgument_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("drop");
+        CommandParseStatus status = command.parse("drop");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCommandWithEmptyItemIds_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("drop     ");
+        CommandParseStatus status = command.parse("drop     ");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenCorrectCommandWithSpaces_whenParseAndExecute_shouldExecuteWithCorrectlyTrimmedParameters() {
-        CommandParseStatus status = command.tryParse("   drop     ring        ");
+        CommandParseStatus status = command.parse("   drop     ring        ");
         command.execute();
 
         assertEquals(CommandParseStatus.SUCCESS, status);
@@ -80,14 +80,14 @@ public class DropCommandTest {
 
     @Test
     public void givenIncorrectCommandStartingWithPickUp_whenParse_shouldReturnWrongSyntaxStatus() {
-        CommandParseStatus status = command.tryParse("dropupasdasdasd");
+        CommandParseStatus status = command.parse("dropupasdasdasd");
 
         assertEquals(CommandParseStatus.WRONG_SYNTAX, status);
     }
 
     @Test
     public void givenUnknownCommand_whenParse_shouldReturnNotRecognizedStatus() {
-        CommandParseStatus status = command.tryParse("leave behind ring");
+        CommandParseStatus status = command.parse("leave behind ring");
 
         assertEquals(CommandParseStatus.NOT_RECOGNIZED, status);
     }

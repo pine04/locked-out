@@ -3,6 +3,7 @@ package game;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * A class representing a location in the game. A location can contain items, characters, and fixtures that the player
@@ -79,28 +80,21 @@ public class Location {
      */
     public String describe() {
         StringBuilder sb = new StringBuilder();
-        sb.append(description).append("\n");
+        sb.append(description).append("\n\n");
         if (!items.isEmpty()) {
-            sb.append("You see items: ");
-            for (Item item : items) {
-                sb.append(item.identifier()).append(", ");
-            }
-            sb.append("\n");
+            sb.append("You see these items: ");
+            sb.append(items.stream().map(Item::identifier).collect(Collectors.joining(", "))).append("\n");
         }
         if (!characters.isEmpty()) {
-            sb.append("People here: ");
-            for (Character c : characters) {
-                sb.append(c.getName()).append(", ");
-            }
-            sb.append("\n");
+            sb.append("You see these people: ");
+            sb.append(characters.stream().map(Character::getIdentifier).collect(Collectors.joining(", "))).append("\n");
         }
         if (!fixtures.isEmpty()) {
-            sb.append("You notice: ");
-            for (Fixture f : fixtures) {
-                sb.append(f.getName()).append(", ");
-            }
-            sb.append("\n");
+            sb.append("This location has these fixtures: ");
+            sb.append(fixtures.stream().map(Fixture::getIdentifier).collect(Collectors.joining(", "))).append("\n");
         }
+        sb.append("This location has exits to: ");
+        sb.append(exits.stream().map(Exit::getDestinationIdentifier).collect(Collectors.joining(", "))).append("\n");
         if (items.isEmpty() && characters.isEmpty() && fixtures.isEmpty()) {
             sb.append("There is nothing else here.\n");
         }
